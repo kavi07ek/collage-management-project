@@ -10,7 +10,7 @@ const User = sequelize.define('User', {
     email: {
         type: DataTypes.STRING,
         allowNull: false,
-        unique: true,
+        unique: 'users_email_unique',
         validate: {
             isEmail: true,
         },
@@ -24,8 +24,12 @@ const User = sequelize.define('User', {
         allowNull: false,
     },
     role: {
-        type: DataTypes.ENUM('admin', 'faculty', 'student'),
+        type: DataTypes.ENUM('admin', 'faculty', 'student', 'hod'),
         allowNull: false,
+    },
+    profilePhoto: {
+        type: DataTypes.STRING,
+        allowNull: true,
     },
 });
 

@@ -37,6 +37,10 @@ const Faculty = sequelize.define('Faculty', {
         type: DataTypes.DECIMAL(5, 2),
         allowNull: true,
         defaultValue: 0,
+    },
+    profilePhoto: {
+        type: DataTypes.STRING,
+        allowNull: true,
     }
 });
 

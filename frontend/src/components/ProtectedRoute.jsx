@@ -15,9 +15,14 @@ const ProtectedRoute = ({ allowedRoles }) => {
 
     if (allowedRoles && !allowedRoles.includes(user.role)) {
         // Redirect based on their role if they try to access unauthorized pages
-        if (user.role === 'admin') return <Navigate to="/admin" replace />;
-        if (user.role === 'faculty') return <Navigate to="/faculty" replace />;
-        if (user.role === 'student') return <Navigate to="/student" replace />;
+        const roleRedirects = {
+            admin: '/admin',
+            faculty: '/faculty',
+            student: '/student',
+            hod: '/hod'
+        };
+
+        return <Navigate to={roleRedirects[user.role] || '/home'} replace />;
     }
 
     return <Outlet />;

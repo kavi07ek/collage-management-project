@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: 'http://10.246.159.52:5000/api',
+    baseURL: `http://${window.location.hostname}:5002/api`,
 });
 
 // Request interceptor to add the auth token header to requests

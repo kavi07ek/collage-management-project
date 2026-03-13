@@ -1,4 +1,5 @@
-const { Student, Department, User } = require('../models');
+const { Student, Department, User, DailyAttendance } = require('../models');
+const { Op } = require('sequelize');
 
 const getProfile = async (req, res) => {
     try {
@@ -14,7 +15,28 @@ const getProfile = async (req, res) => {
             return res.status(404).json({ message: 'Student profile not found' });
         }
 
-        res.json(student);
+        let studentObj = student.toJSON();
+
+        // Calculate custom attendance if date range provided
+        const { startDate, endDate } = req.query;
+        if (startDate && endDate) {
+            const attendanceRecords = await DailyAttendance.findAll({
+                where: {
+                    studentId: student.id,
+                    date: { [Op.between]: [startDate, endDate] }
+                }
+            });
+
+            if (attendanceRecords.length > 0) {
+                const total = attendanceRecords.length;
+                const presentCount = attendanceRecords.filter(r => r.status === 'present').length;
+                studentObj.attendance_percentage = ((presentCount / total) * 100).toFixed(2);
+            } else {
+                studentObj.attendance_percentage = 0;
+            }
+        }
+
+        res.json(studentObj);
     } catch (error) {
         res.status(500).json({ message: 'Error fetching profile', error: error.message });
     }

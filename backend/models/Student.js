@@ -16,7 +16,7 @@ const Student = sequelize.define('Student', {
     regNumber: {
         type: DataTypes.STRING,
         allowNull: false,
-        unique: true,
+        unique: 'students_regnumber_unique',
     },
     dob: {
         type: DataTypes.DATEONLY,
@@ -41,6 +41,14 @@ const Student = sequelize.define('Student', {
     },
     examResults: {
         type: DataTypes.TEXT,
+        allowNull: true,
+    },
+    section: {
+        type: DataTypes.STRING,
+        allowNull: true,
+    },
+    profilePhoto: {
+        type: DataTypes.STRING,
         allowNull: true,
     }
 });
